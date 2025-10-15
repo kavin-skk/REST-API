@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechHub - Premium Gadgets Store</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-container" id="login-screen">
+    <div class="login-box">
+      <div class="logo-icon">📱</div>
+      <h1>TechHub</h1>
+      <p>Your Premium Gadgets Destination</p>
+      <div id="g_id_signin"></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container" id="app-screen">
+    <!-- Hero Section -->
+    <div class="hero-section" id="hero-section">
+      <div class="hero-content">
+        <h1>Welcome to TechHub</h1>
+        <p>Discover the Latest Gadgets & Technology</p>
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <span>Free Shipping</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span>Authentic Products</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <span>Fast Delivery</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <span>Secure Payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon-small">📱</span>
+          <span>TechHub</span>
+        </div>
+        <div class="search-container">
+          <input type="text" class="search-input" id="search-input" placeholder="Search products..." />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" id="btn-orders">
+            <span>📦</span>
+            <span>Orders</span>
+          </button>
+          <div class="cart-icon-container hidden" id="cart-icon">
+            <div class="cart-icon">🛒</div>
+            <div class="cart-badge" id="cart-badge">0</div>
+          </div>
+          <button class="header-btn" id="btn-profile">
+            <span>👤</span>
+            <span id="user-email"></span>
+          </button>
+          <button class="btn-signout hidden" id="btn-signout">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <!-- Categories Banner -->
+      <div class="categories-banner" id="categories-banner">
+        <div class="category-card" data-category="smartphones">
+          <div class="category-icon">📱</div>
+          <h3>Smartphones</h3>
+        </div>
+        <div class="category-card" data-category="laptops">
+          <div class="category-icon">💻</div>
+          <h3>Laptops</h3>
+        </div>
+        <div class="category-card" data-category="audio">
+          <div class="category-icon">🎧</div>
+          <h3>Audio</h3>
+        </div>
+        <div class="category-card" data-category="wearables">
+          <div class="category-icon">⌚</div>
+          <h3>Wearables</h3>
+        </div>
+        <div class="category-card" data-category="cameras">
+          <div class="category-icon">📷</div>
+          <h3>Cameras</h3>
+        </div>
+      </div>
+
+      <!-- Admin Section -->
+      <div class="admin-section hidden" id="admin-section">
+        <h2>🛠️ Admin Dashboard - Add Product</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="p-category">
+              <option value="smartphones">📱 Smartphones</option>
+              <option value="laptops">💻 Laptops</option>
+              <option value="audio">🎧 Audio</option>
+              <option value="wearables">⌚ Wearables</option>
+              <option value="cameras">📷 Cameras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Product Title</label>
+            <input id="p-title" placeholder="e.g., iPhone 15 Pro Max" />
+          </div>
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input id="p-price" type="number" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Inventory</label>
+            <input id="p-inventory" type="number" placeholder="Stock quantity" value="1" />
+          </div>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <input id="p-rating" type="number" min="1" max="5" step="0.1" placeholder="4.5" value="4.5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="p-desc" placeholder="Enter detailed product description"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <div class="image-upload">
+            <label for="p-image" class="file-label">
+              <span>📸 Click to upload product image</span>
+            </label>
+            <input id="p-image" type="file" accept="image/*" />
+            <img id="image-preview" class="image-preview" alt="Preview" />
+          </div>
+        </div>
+        <button class="btn-add" id="btn-add">Add Product</button>
+        <div class="admin-msg" id="admin-msg"></div>
+      </div>
+
+      <!-- Products Section -->
+      <div class="products-section" id="products-page">
+        <h2 id="products-title">🔥 Featured Products</h2>
+        <div class="product-list-vertical" id="product-list">
+          <div class="empty-state">
+            <div class="empty-state-icon">📦</div>
+            <p>Loading products...</p>
+          </div>
+        </div>
+        <div class="pagination-container" id="pagination-container"></div>
+      </div>
+
+      <!-- Orders Section -->
+      <div class="products-section hidden" id="orders-page">
+        <h2>📦 My Orders</h2>
+        <div id="orders-list">
+          <div class="empty-state">
+            <div class="empty-state-icon">📦</div>
+            <p>No orders yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🛒 Shopping Cart</h2>
+        <button class="close-modal" id="close-cart">×</button>
+      </div>
+      <div id="cart-items-container"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📋 Delivery Details</h2>
+        <button class="close-modal" id="close-checkout">×</button>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="checkout-name" placeholder="Enter your full name" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input id="checkout-mobile" type="tel" placeholder="Enter mobile number" />
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="checkout-address" placeholder="Enter complete delivery address"></textarea>
+      </div>
+      <button class="btn-checkout" id="btn-proceed-payment">Proceed to Payment</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal" id="payment-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>💳 Payment Method</h2>
+        <button class="close-modal" id="close-payment">×</button>
+      </div>
+      <div class="payment-options">
+        <label class="payment-option">
+          <input type="radio" name="payment" value="cod" checked />
+          <span class="payment-icon">💵</span>
+          <span class="payment-label">Cash on Delivery</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="gpay" />
+          <span class="payment-icon">📱</span>
+          <span class="payment-label">Google Pay</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="phonepe" />
+          <span class="payment-icon">💜</span>
+          <span class="payment-label">PhonePe</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="card" />
+          <span class="payment-icon">💳</span>
+          <span class="payment-label">Credit/Debit Card</span>
+        </label>
+      </div>
+      <button class="btn-checkout" id="btn-place-order">Place Order</button>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="success-popup" id="success-popup">
+    <div class="success-icon">✅</div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Your order has been confirmed</p>
+  </div>
+
+  <!-- JavaScript Files -->
+  <script src="app.js"></script>
+  
+</body>
+</html>
